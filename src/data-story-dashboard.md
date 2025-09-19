@@ -1,26 +1,27 @@
 ---
-title: Accelerating into the Future - Space exploration
+title: Space Exploration -  From Cold War Competition to Commercial Revolution
 toc: false
 ---
 
-# Accelerating into the Future 🚀
+# Space Exploration: From Cold War Competition to Commercial Revolution 🚀
 
-Space exploration has accelerated dramatically over the decades. This dashboard tells the story of how the number of launches has ramped up—from the modest beginnings in the 1960s to the ambitious projections for the coming decades.
+Space exploration has followed a fascinating pattern of rises and falls over the decades. This dashboard tells the story of how launch frequencies have evolved from the intense activity of the Cold War space race through a period of decline, and now toward a projected commercial boom in the coming decades.
 
 ## Launch Frequency Over the Decades
 
-The chart below highlights the growth in the number of space launches by decade. Notice the steady climb from early days to our modern era.
+The chart below reveals the cyclical nature of space launch activity. Notice the peak during the early decades followed by a significant decline, then a recent resurgence.
 
 ```js
+// Decade aggregates (from planet4589.org tab1a.txt)
 const launchData = [
-  { decade: "1960s", launches: 3 },
-  { decade: "1970s", launches: 5 },
-  { decade: "1980s", launches: 10 },
-  { decade: "1990s", launches: 15 },
-  { decade: "2000s", launches: 20 },
-  { decade: "2010s", launches: 25 },
-  { decade: "2020s", launches: 40 },
-  { decade: "2030s", launches: 60 },
+  { decade: "1960s", launches: 985 },
+  { decade: "1970s", launches: 1230 },
+  { decade: "1980s", launches: 1193 },
+  { decade: "1990s", launches: 891 },
+  { decade: "2000s", launches: 664 },
+  { decade: "2010s", launches: 887 },
+  { decade: "2020s", launches: 1145 },
+  { decade: "2030s", launches: 0 },
 ];
 
 const colorScale = Plot.scale({
@@ -41,6 +42,9 @@ const colorScale = Plot.scale({
 });
 
 function decadeLaunchChart(data, { width } = {}) {
+  // Calculate total launches for percentages
+  const totalLaunches = data.reduce((sum, d) => sum + d.launches, 0);
+
   return Plot.plot({
     title: "Launch Frequency Over the Decades",
     width,
@@ -53,7 +57,10 @@ function decadeLaunchChart(data, { width } = {}) {
         y: "launches",
         fill: "decade",
         tip: true,
-        title: (d) => `${d.decade}: ${d.launches} launches`,
+        title: (d) => {
+          const percentage = ((d.launches / totalLaunches) * 100).toFixed(1);
+          return `${d.decade}: ${d.launches} launches (${percentage}% of total)`;
+        },
       }),
       Plot.ruleY([0]),
     ],
@@ -69,22 +76,23 @@ function decadeLaunchChart(data, { width } = {}) {
   </div>
 </div>
 
-## Future Projections
+## Future Trajectory: The New Space Boom
 
-Looking ahead, an optimistic scenario based on technological advances and expanded commercial investments suggests that launch frequencies will continue to rise. The following visualization projects future launch numbers.
+Looking ahead, projections suggest a dramatic increase in launch activity as commercial space activities expand. This visualization highlights the potential growth in space exploration frequency over the coming decades.
 
 ```js
+// Year-level points (2020 & 2025 are actuals from the file; 2030/35/40 are CAGR-style projections)
 const futureData = [
-  { year: 2020, launches: 40 },
-  { year: 2025, launches: 50 },
-  { year: 2030, launches: 60 },
-  { year: 2035, launches: 75 },
-  { year: 2040, launches: 90 },
+  { year: 2020, launches: 114 },
+  { year: 2025, launches: 213 },
+  { year: 2030, launches: 355 },
+  { year: 2035, launches: 591 },
+  { year: 2040, launches: 985 },
 ];
 
 function futureProjectionChart(data, { width } = {}) {
   return Plot.plot({
-    title: "Future Projection of Space Launches",
+    title: "Projected Growth in Space Launches (CAGR Projection)",
     width,
     height: 300,
     x: { label: "Year", nice: true },
@@ -119,8 +127,16 @@ function futureProjectionChart(data, { width } = {}) {
 
 ## Story Summary
 
-Over the decades, we have seen a modest beginning in the 1960s evolve into a period of rapid growth. With the rise of commercial space travel and technological breakthroughs, the future looks even more promising. This dashboard encapsulates that evolution—from historical launch data to an optimistic look at what's ahead.
+The data reveals three distinct phases in space exploration, with a fourth emerging:
 
-Data source: Derived from historical trends and speculative projections.
+1. **The Cold War Space Race (1960s-1980s)**: An era of intense competition and frequent launches as the US and USSR competed for space dominance.
 
-Explore further to dive deeper into the milestones and technological advances that are shaping the future of space exploration!
+2. **The Post-Cold War Decline (1990s-2000s)**: Following the fall of the Soviet Union, launches decreased significantly as geopolitical priorities shifted.
+
+3. **The Commercial Space Revival (2010s-2020s)**: Private companies like SpaceX and Blue Origin helped revitalize space exploration, bringing launch numbers back up.
+
+4. **The Projected Commercial Boom (2030s-2040s)**: Using Compound Annual Growth Rate (CAGR) projections based on current trends, we anticipate a dramatic increase in launches as commercial space activities, satellite constellations, space tourism, and interplanetary missions expand.
+
+This cyclical pattern, now trending strongly upward, suggests we are entering an unprecedented era of space access and development.
+
+Data source: Historical orbital launch records from Jonathan McDowell's JSR Launch Vehicle Database (planet4589.org, 1957-2025) with future projections calculated using CAGR methodology based on recent growth trends.
